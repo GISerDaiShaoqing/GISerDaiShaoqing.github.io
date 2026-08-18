@@ -38,22 +38,23 @@
 <meta property="og:site_name" content="GISerDaiShaoqing&#39;s Blog">
 <meta property="og:description" content="随着Codex之类的agent兴起以后，大家突然开始发现远程让电脑干活是件很酷的事。然而远程控制类软件其实早已兴起了：微软自家的remote desktop，teamviewer，向日葵，anydesk，rustdesk，UU远程，甚至包括sunshine和moonlight的串流。其实之前我比较常用的是向日葵，结果某天向日葵提醒我免费时长已到，因此我就触发了想自己搭建一个Rustdesk远程中继">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://blog.gisersqdai.top/1787063350583fv2lh1t3.png">
+<meta property="og:image" content="http://blog.gisersqdai.top/1787068830367mgw29e16.png">
 <meta property="og:image" content="http://blog.gisersqdai.top/1787064374750oq0hllov.png">
 <meta property="og:image" content="http://blog.gisersqdai.top/1787065162490vrkob46k.png">
 <meta property="og:image" content="http://blog.gisersqdai.top/1787063350583fv2lh1t3.png">
 <meta property="og:image" content="http://blog.gisersqdai.top/1787065269429eqe4u0hr.png">
 <meta property="og:image" content="http://blog.gisersqdai.top/1787065549924wsn4xves.png">
 <meta property="og:image" content="http://blog.gisersqdai.top/1787065654930s6advz5l.png">
+<meta property="og:image" content="http://blog.gisersqdai.top/1787068830367mgw29e16.png">
 <meta property="article:published_time" content="2026-08-17T09:16:00.000Z">
-<meta property="article:modified_time" content="2026-08-18T15:50:13.687Z">
+<meta property="article:modified_time" content="2026-08-18T16:00:50.912Z">
 <meta property="article:author" content="Dai Shaoqing">
 <meta property="article:tag" content="Harmony">
 <meta property="article:tag" content="Docker">
 <meta property="article:tag" content="Aliyun">
 <meta property="article:tag" content="Ubuntu">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://blog.gisersqdai.top/1787063350583fv2lh1t3.png">
+<meta name="twitter:image" content="http://blog.gisersqdai.top/1787068830367mgw29e16.png">
 
 
 <link rel="canonical" href="https://gisersqdai.top/2026/08/17/%E4%BD%A0%E7%9A%84%E4%B8%8B%E4%B8%80%E4%B8%AA%E8%BF%9C%E7%A8%8B%E8%BD%AF%E4%BB%B6%E4%BD%95%E5%BF%85%E6%98%AFXXX/">
@@ -163,7 +164,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Rustdesk%E7%AE%80%E4%BB%8B%EF%BC%88DeepSeek%E7%94%9F%E6%88%90%EF%BC%89"><span class="nav-text">1 Rustdesk简介（DeepSeek生成）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9%E4%B8%8E%E5%8A%9F%E8%83%BD"><span class="nav-text">✨ 核心特点与功能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%9A%80-%E9%83%A8%E7%BD%B2%E4%B8%8E%E7%89%88%E6%9C%AC"><span class="nav-text">🚀 部署与版本</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Rustdesk%E4%B8%AD%E7%BB%A7%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%90%AD%E5%BB%BA"><span class="nav-text">2 Rustdesk中继服务器搭建</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-Rustdesk%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%85%8D%E7%BD%AE"><span class="nav-text">3 Rustdesk客户端配置</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-%E9%B8%BF%E8%92%99%E5%8E%9F%E7%94%9Frustdesk"><span class="nav-text">4 鸿蒙原生rustdesk</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Rustdesk%E7%AE%80%E4%BB%8B%EF%BC%88DeepSeek%E7%94%9F%E6%88%90%EF%BC%89"><span class="nav-text">1 Rustdesk简介（DeepSeek生成）</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E2%9C%A8-%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9%E4%B8%8E%E5%8A%9F%E8%83%BD"><span class="nav-text">✨ 核心特点与功能</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%9A%80-%E9%83%A8%E7%BD%B2%E4%B8%8E%E7%89%88%E6%9C%AC"><span class="nav-text">🚀 部署与版本</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Rustdesk%E4%B8%AD%E7%BB%A7%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%90%AD%E5%BB%BA"><span class="nav-text">2 Rustdesk中继服务器搭建</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-Rustdesk%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%85%8D%E7%BD%AE"><span class="nav-text">3 Rustdesk客户端配置</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-%E9%B8%BF%E8%92%99%E5%8E%9F%E7%94%9Frustdesk"><span class="nav-text">4 鸿蒙原生rustdesk</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -417,13 +418,13 @@ show_date_time();
     
     
     <div class="post-body" itemprop="articleBody"><p>随着Codex之类的agent兴起以后，大家突然开始发现远程让电脑干活是件很酷的事。然而远程控制类软件其实早已兴起了：微软自家的remote desktop，teamviewer，向日葵，anydesk，rustdesk，UU远程，甚至包括sunshine和moonlight的串流。其实之前我比较常用的是向日葵，结果某天向日葵提醒我免费时长已到，因此我就触发了想自己搭建一个Rustdesk远程中继服务器的想法。你的下一个远程软件何必是XXX。</p>
-<p><img src="http://blog.gisersqdai.top/1787063350583fv2lh1t3.png"></p>
+<p><img src="http://blog.gisersqdai.top/1787068830367mgw29e16.png"></p>
 <span id="more"></span> 
 
 
 <h1 id="1-Rustdesk简介（DeepSeek生成）"><a href="#1-Rustdesk简介（DeepSeek生成）" class="headerlink" title="1 Rustdesk简介（DeepSeek生成）"></a>1 Rustdesk简介（DeepSeek生成）</h1><p><strong>RustDesk</strong> 是一款用 <strong>Rust</strong> 语言编写的开源远程桌面软件，旨在成为 <strong>TeamViewer</strong> 和 <strong>AnyDesk</strong> 等商业软件的开源替代品。</p>
 <p>它的核心优势在于<strong>开源、安全</strong>和<strong>高度的自主可控</strong>。你可以免费使用，也可以选择将服务端部署在自己的服务器上，实现数据的完全自主掌控。目前，RustDesk在GitHub上已获得超过<strong>11.3万</strong>的Star，全球有超过<strong>3000万</strong>的客户端下载量。</p>
-<h3 id="✨-核心特点与功能"><a href="#✨-核心特点与功能" class="headerlink" title="✨ 核心特点与功能"></a>✨ 核心特点与功能</h3><ul>
+<h2 id="✨-核心特点与功能"><a href="#✨-核心特点与功能" class="headerlink" title="✨ 核心特点与功能"></a>✨ 核心特点与功能</h2><ul>
 <li><strong>跨平台支持</strong>：客户端支持 <strong>Windows、macOS、Linux、iOS、Android</strong> 甚至 <strong>Web</strong> 端。</li>
 <li><strong>安全与性能</strong>：支持 <strong>P2P 直连</strong>和基于 <strong>NaCl</strong> 的端到端加密。它优化了编解码器，即使在一般网络条件下也能提供低延迟和清晰的图像质量。</li>
 <li><strong>数据自主可控</strong>：这是其最大亮点。你可以选择<strong>自建服务器（Self-hosting）</strong>，所有流量都经过你自己的服务器，无需依赖第三方。</li>
@@ -431,10 +432,10 @@ show_date_time();
 <li><strong>开箱即用</strong>：即使不配置自建服务器，也可直接使用官方提供的公共服务器，实现“开箱即用”。</li>
 <li><strong>轻量便捷</strong>：无需管理员权限即可运行，部分系统甚至无需安装。</li>
 </ul>
-<h3 id="🚀-部署与版本"><a href="#🚀-部署与版本" class="headerlink" title="🚀 部署与版本"></a>🚀 部署与版本</h3><p>RustDesk 提供灵活的部署选项：</p>
+<h2 id="🚀-部署与版本"><a href="#🚀-部署与版本" class="headerlink" title="🚀 部署与版本"></a>🚀 部署与版本</h2><p>RustDesk 提供灵活的部署选项：</p>
 <ul>
-<li>**开源版 (OSS)**：完全免费，适合个人或小团队使用。</li>
-<li>**专业版 (Pro)**：需付费购买，提供更多企业级功能，如Web控制台、单点登录（SSO）和更精细的访问控制。</li>
+<li>开源版 (OSS)：完全免费，适合个人或小团队使用。</li>
+<li>专业版 (Pro)：需付费购买，提供更多企业级功能，如Web控制台、单点登录（SSO）和更精细的访问控制。</li>
 </ul>
 <p>你可以使用 <strong>Docker</strong> 等工具非常便捷地完成自建服务器的部署。</p>
 <p>总结来说，作为开源知名远程软件的Rustdesk应该能完美契合我的要求。其他详细的信息欢迎去官网了解。</p>
@@ -501,6 +502,7 @@ show_date_time();
 <p><img src="http://blog.gisersqdai.top/1787065654930s6advz5l.png"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cat xxx.pub</span><br></pre></td></tr></table></figure>
 
+<p><img src="http://blog.gisersqdai.top/1787068830367mgw29e16.png"></p>
 <h1 id="4-鸿蒙原生rustdesk"><a href="#4-鸿蒙原生rustdesk" class="headerlink" title="4 鸿蒙原生rustdesk"></a>4 鸿蒙原生rustdesk</h1><p>另外还是因为手机是鸿蒙版，之前rustdesk只有安卓的客户端，但缺少鸿蒙端原生app。但非常开心的是目前鸿蒙生态逐渐丰富（尤其最近有鸿蒙的三款新PC发布），有大量的app做了鸿蒙移植（希望未来也能成为开发者的一份子）。其中就包括了鸿蒙版的rustdesk: StarRustDesk。</p>
 <p><a target="_blank" rel="noopener" href="https://github.com/oliverhy/StarRustDesk">StarRustDesk</a></p>
 <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=117074064049970&bvid=BV15fuY65Esc&cid=40795310523&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
